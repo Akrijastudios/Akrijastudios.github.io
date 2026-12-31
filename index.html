@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Akrija Studios | Web, Brand &amp; Digital Craft</title>
+  <link rel="icon" type="image/jpeg" href="./logo.jpg">
 
   <!-- Studio settings: edit the values in the block below only. -->
   <script id="akrija-config" type="application/json">
@@ -60,14 +61,14 @@
     /* ---- Dynamic header: fixed stack + same-height spacer (no layout shift). Shrinks on scroll, restores at the top ---- */
     #site-top { position: fixed; top: 0; left: 0; right: 0; }
     #site-top-spacer { height: 7.5rem; } /* script replaces this with the live expanded height */
-    .offer-banner { max-height: 16rem; overflow: hidden; transition: max-height 0.3s ease, opacity 0.25s ease; }
-    .ak-hdr-row { transition: height 0.25s ease; }
+    .offer-banner { max-height: var(--offer-h, 16rem); overflow: hidden; transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .ak-hdr-row { transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     #site-top header { transition: box-shadow 0.25s ease; }
-    #site-top header canvas[data-akrija-logo] { transition: height 0.25s ease; }
-    #site-top .ak-book-btn { transition: padding 0.25s ease, background-color 0.18s ease, transform 0.18s ease; }
+    #site-top header canvas[data-akrija-logo] { transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    #site-top .ak-book-btn { transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.18s ease, transform 0.18s ease; }
     #site-top.is-compact .offer-banner {
       max-height: 0; opacity: 0; visibility: hidden;
-      transition: max-height 0.3s ease, opacity 0.2s ease, visibility 0s linear 0.3s;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 0.3s;
     }
     #site-top.is-compact header { box-shadow: 0 6px 18px rgba(14, 31, 56, 0.28); }
     #site-top.is-compact .ak-hdr-row { height: 3rem !important; }
@@ -77,9 +78,6 @@
     #site-top.is-compact .lang-toggle-btn { padding-top: 0.125rem; padding-bottom: 0.125rem; }
     #site-top.ak-notrans, #site-top.ak-notrans * { transition: none !important; }
     #mobile-menu { max-height: calc(100vh - 3.5rem); max-height: calc(100dvh - 3.5rem); overflow-y: auto; }
-    @media (prefers-reduced-motion: reduce) {
-      .offer-banner, .ak-hdr-row, #site-top header, #site-top header canvas[data-akrija-logo], #site-top .ak-book-btn { transition: none !important; }
-    }
 
     /* ---- Frontend-only / domain & backend notice ---- */
     .web-notice {
@@ -106,12 +104,11 @@
     #site-top .ak-brand-text {
       font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
       font-weight: 800; font-size: 1.0625rem; line-height: 1; letter-spacing: -0.01em; color: #FFFFFF;
-      transition: font-size 0.25s ease;
+      transition: font-size 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
     @media (min-width: 640px) { #site-top .ak-brand-text { font-size: 1.25rem; } }
     @media (max-width: 380px) { #site-top .ak-brand-text { font-size: 0.9375rem; } }
     #site-top.is-compact .ak-brand-text { font-size: 1rem; }
-    @media (prefers-reduced-motion: reduce) { #site-top .ak-brand-text { transition: none; } }
 
     /* Notice links: clean (no default underline), underline on hover/focus only, never break across lines */
     .web-notice a {
@@ -2260,7 +2257,7 @@ button.ak-stat:hover { border-color: var(--ak-cyan); transform: translateY(-1px)
   
 #packages [data-i18n="customExtraShort"]{display:none}
 .ak-vals{grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:32rem!important}
-#packages [role=tablist]{position:sticky;top:var(--ak-top,0px);z-index:20;background:#fff;padding-top:.6rem;padding-bottom:.6rem;border-bottom:1px solid #e2e8f0}
+#packages [role=tablist]{position:static;background:#fff;padding-top:.6rem;padding-bottom:.6rem;border-bottom:1px solid #e2e8f0}
 @media (max-width:639px){
 [data-pkg-card]{padding:1rem!important}
 [data-pkg-card] .mt-4{margin-top:.5rem}
@@ -2299,6 +2296,27 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
 @media (prefers-reduced-motion:reduce){main h1,main h2,main h3,main h4{transition:none}main h1:hover,main h2:hover,main h3:hover,main h4:hover{transform:none}}
 </style>
 <style id="ak-soon-css">.desc-soon-note{font-size:11px;line-height:1.35;color:#64748b;margin:6px 0 8px;opacity:.85;font-style:italic}</style>
+<!-- ========== NYE 2027 THEME: styles (start) ========== -->
+<style id="ak-nye-css">
+#ak-hero>.nye-bg{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict}
+#ak-hero>.nye-bg~div{position:relative;z-index:1}
+.nye-bg *{pointer-events:none}
+.nye-greeting{display:table;margin:0 auto 1rem;padding:.45rem 1.1rem;border:1px solid #E3B84B;border-radius:9999px;background:#FFF8E6;color:#0A192F;font-weight:800;font-size:clamp(1rem,4.6vw,1.375rem);line-height:1.35;text-align:center;box-shadow:0 4px 14px -6px rgba(227,184,75,.6)}
+.nye-greeting::before,.nye-greeting::after{content:"\2726";color:#B8860B;margin:0 .45rem;font-size:.75em}
+.nye-rise,.nye-fall{position:absolute;top:0;left:var(--x);height:100%;will-change:transform;backface-visibility:hidden}
+.nye-rise{width:var(--s);opacity:var(--o);transform:translate3d(0,100%,0);animation:nyeRise var(--t) linear var(--d) infinite}
+.nye-balloon{position:relative;display:block;width:var(--s);height:calc(var(--s) * 1.22);border-radius:50% 50% 48% 48%/45% 45% 55% 55%;background:radial-gradient(ellipse at 32% 27%,rgba(255,255,255,.95) 0 7%,rgba(255,255,255,.4) 14%,transparent 27%),var(--c);transform-origin:50% 100%;animation:nyeSway 4.5s ease-in-out var(--d) infinite alternate}
+.nye-balloon::before{content:"";position:absolute;left:50%;bottom:-5px;margin-left:-4px;border:4px solid transparent;border-top:0;border-bottom:7px solid var(--c)}
+.nye-balloon::after{content:"";position:absolute;left:50%;top:calc(100% + 5px);width:14px;height:calc(var(--s) * 1.2);margin-left:-7px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 80' preserveAspectRatio='none'%3E%3Cpath d='M7 0C14 16 0 28 7 42S14 66 6 80' fill='none' stroke='%2364748b' stroke-width='1.4'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+.nye-fall{width:var(--s);opacity:var(--o);animation:nyeFall var(--t) linear var(--d) infinite}
+.nye-fall::before{content:"";display:block;width:var(--s);height:var(--s);border-radius:50%;background:#9CC3E6}
+@keyframes nyeRise{from{transform:translate3d(0,100%,0)}to{transform:translate3d(0,-180px,0)}}
+@keyframes nyeSway{from{transform:translate3d(-9px,0,0) rotate(-4deg)}to{transform:translate3d(9px,0,0) rotate(4deg)}}
+@keyframes nyeFall{from{transform:translate3d(0,-12px,0)}to{transform:translate3d(var(--dx),100%,0)}}
+@media (max-width:639px){.nye-rise:nth-of-type(n+7),.nye-fall:nth-of-type(2n){display:none}.nye-rise{width:calc(var(--s) * .75)}.nye-balloon{width:calc(var(--s) * .75);height:calc(var(--s) * .92)}}
+@media print{#ak-hero>.nye-bg{display:none}}
+</style>
+<!-- ========== NYE 2027 THEME: styles (end) ========== -->
 </head>
 <body class="bg-slatebg text-slatedark font-sans antialiased selection:bg-cyanbright/20 selection:text-slatedark">
 
@@ -2411,8 +2429,51 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
   <main id="top">
     <!-- ==================== HERO SECTION ==================== -->
     <section id="ak-hero" class="relative overflow-hidden bg-slatebg hero-grid border-b border-slate-200/80">
+      <!-- ========== NYE 2027: background decoration layer (start) - decorative only, sits behind hero content ========== -->
+      <div class="nye-bg" aria-hidden="true">
+        <span class="nye-rise" style="--x:3%;--s:54px;--t:19s;--d:-2s;--o:0.26;--c:#E5484D"><span class="nye-balloon"></span></span>
+        <span class="nye-rise" style="--x:85%;--s:62px;--t:23s;--d:-11s;--o:0.24;--c:#F5A524"><span class="nye-balloon"></span></span>
+        <span class="nye-rise" style="--x:14%;--s:44px;--t:21s;--d:-16s;--o:0.22;--c:#00A8D6"><span class="nye-balloon"></span></span>
+        <span class="nye-rise" style="--x:74%;--s:50px;--t:26s;--d:-6s;--o:0.2;--c:#8E4EC6"><span class="nye-balloon"></span></span>
+        <span class="nye-rise" style="--x:8%;--s:40px;--t:24s;--d:1s;--o:0.28;--c:#2FA36B"><span class="nye-balloon"></span></span>
+        <span class="nye-rise" style="--x:92%;--s:46px;--t:20s;--d:-18s;--o:0.22;--c:#E93D82"><span class="nye-balloon"></span></span>
+        <span class="nye-rise" style="--x:27%;--s:36px;--t:28s;--d:4s;--o:0.14;--c:#3E63DD"><span class="nye-balloon"></span></span>
+        <span class="nye-rise" style="--x:63%;--s:42px;--t:25s;--d:-22s;--o:0.16;--c:#E3B84B"><span class="nye-balloon"></span></span>
+        <i class="nye-fall" style="--x:0.3%;--s:5px;--t:10s;--d:-0.1s;--o:0.6;--dx:11px"></i>
+        <i class="nye-fall" style="--x:5.1%;--s:4px;--t:15s;--d:-2.7s;--o:0.75;--dx:-18px"></i>
+        <i class="nye-fall" style="--x:7.8%;--s:7px;--t:18s;--d:-1.4s;--o:0.75;--dx:3px"></i>
+        <i class="nye-fall" style="--x:11.5%;--s:4px;--t:13s;--d:-5.5s;--o:0.45;--dx:-20px"></i>
+        <i class="nye-fall" style="--x:16.1%;--s:4px;--t:14s;--d:-13.2s;--o:0.6;--dx:18px"></i>
+        <i class="nye-fall" style="--x:18.8%;--s:5px;--t:14s;--d:-12.8s;--o:0.6;--dx:38px"></i>
+        <i class="nye-fall" style="--x:23.5%;--s:4px;--t:9s;--d:-2.9s;--o:0.6;--dx:27px"></i>
+        <i class="nye-fall" style="--x:25.2%;--s:5px;--t:15s;--d:-8.5s;--o:0.45;--dx:-6px"></i>
+        <i class="nye-fall" style="--x:30.0%;--s:3px;--t:18s;--d:-10.1s;--o:0.75;--dx:13px"></i>
+        <i class="nye-fall" style="--x:32.3%;--s:4px;--t:12s;--d:-0.4s;--o:0.6;--dx:35px"></i>
+        <i class="nye-fall" style="--x:37.3%;--s:6px;--t:10s;--d:-5.4s;--o:0.75;--dx:40px"></i>
+        <i class="nye-fall" style="--x:39.6%;--s:4px;--t:14s;--d:-6.3s;--o:0.45;--dx:-37px"></i>
+        <i class="nye-fall" style="--x:42.9%;--s:4px;--t:14s;--d:-7.2s;--o:0.75;--dx:9px"></i>
+        <i class="nye-fall" style="--x:48.5%;--s:5px;--t:12s;--d:-9.9s;--o:0.6;--dx:19px"></i>
+        <i class="nye-fall" style="--x:50.5%;--s:5px;--t:13s;--d:-3.1s;--o:0.45;--dx:21px"></i>
+        <i class="nye-fall" style="--x:55.3%;--s:4px;--t:18s;--d:-10.0s;--o:0.45;--dx:6px"></i>
+        <i class="nye-fall" style="--x:59.0%;--s:7px;--t:12s;--d:-1.2s;--o:0.45;--dx:-1px"></i>
+        <i class="nye-fall" style="--x:62.0%;--s:4px;--t:13s;--d:-5.8s;--o:0.45;--dx:-8px"></i>
+        <i class="nye-fall" style="--x:66.1%;--s:5px;--t:13s;--d:-12.3s;--o:0.45;--dx:33px"></i>
+        <i class="nye-fall" style="--x:69.2%;--s:7px;--t:17s;--d:-14.7s;--o:0.75;--dx:-15px"></i>
+        <i class="nye-fall" style="--x:72.6%;--s:7px;--t:13s;--d:-11.2s;--o:0.45;--dx:10px"></i>
+        <i class="nye-fall" style="--x:76.5%;--s:4px;--t:13s;--d:-4.7s;--o:0.75;--dx:-16px"></i>
+        <i class="nye-fall" style="--x:80.1%;--s:4px;--t:13s;--d:-10.7s;--o:0.45;--dx:-27px"></i>
+        <i class="nye-fall" style="--x:82.4%;--s:4px;--t:15s;--d:-1.3s;--o:0.6;--dx:-35px"></i>
+        <i class="nye-fall" style="--x:87.6%;--s:4px;--t:9s;--d:-3.6s;--o:0.75;--dx:-13px"></i>
+        <i class="nye-fall" style="--x:90.1%;--s:4px;--t:17s;--d:-6.8s;--o:0.75;--dx:-30px"></i>
+        <i class="nye-fall" style="--x:94.2%;--s:5px;--t:13s;--d:-11.4s;--o:0.45;--dx:9px"></i>
+        <i class="nye-fall" style="--x:97.8%;--s:4px;--t:12s;--d:-1.8s;--o:0.75;--dx:-19px"></i>
+      </div>
+      <!-- ========== NYE 2027: background decoration layer (end) ========== -->
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
         <div class="max-w-3xl mx-auto text-center">
+          <!-- NYE 2027 greeting (start) -->
+          <div class="nye-greeting">Happy New Year 2027</div>
+          <!-- NYE 2027 greeting (end) -->
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-bold tracking-widest text-cyanaccent uppercase mb-5">
             <span class="w-2 h-2 rounded-full bg-cyanbright"></span>
             <span data-i18n="heroBadge">AKRIJA STUDIOS &bull; NEPAL</span>
@@ -3953,6 +4014,8 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
         top.classList.add("ak-notrans");
         if (was) top.classList.remove("is-compact");
         if (menu) menu.style.display = "none";
+        var banner = top.querySelector(".offer-banner");
+        if (banner) { top.style.removeProperty("--offer-h"); top.style.setProperty("--offer-h", banner.scrollHeight + "px"); }
         var h = Math.ceil(top.getBoundingClientRect().height);
         if (menu) menu.style.display = prev;
         if (was) top.classList.add("is-compact");
@@ -3982,7 +4045,8 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
       measure();
       update();
       window.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
-      window.addEventListener("resize", measure);
+      var lastW = window.innerWidth;
+      window.addEventListener("resize", function () { if (window.innerWidth !== lastW) { lastW = window.innerWidth; measure(); } });
       window.addEventListener("load", function () { measure(); update(); });
       if (window.ResizeObserver) {
         new ResizeObserver(function () {
@@ -7566,23 +7630,14 @@ document.querySelectorAll("[data-open-builder]").forEach(function (a) { a.addEve
   </script>
 <script>
 (function(){
-var t=document.querySelector('#packages [role=tablist]'),head=document.getElementById('site-top');if(!t)return;
+var t=document.querySelector('#packages [role=tablist]');if(!t)return;
 var box=document.querySelector('#packages > div'),a=t;
 while(a.parentElement&&a.parentElement!==box)a=a.parentElement;
 if(a.parentElement===box&&a!==t)box.insertBefore(t,a.nextSibling);
-function h(){return head?head.offsetHeight:0}
-function set(){document.documentElement.style.setProperty('--ak-top',h()+'px')}
-set();if(head&&window.ResizeObserver)new ResizeObserver(set).observe(head);
-var stuck=false;
-t.addEventListener('click',function(){stuck=t.getBoundingClientRect().top<=h()+8},true);
+/* horizontal only: keeps the tapped tab visible inside the bar; the page itself never moves */
 t.addEventListener('click',function(e){
-var b=e.target.closest('[role=tab]');if(!b)return;
-t.scrollTo({left:b.offsetLeft-t.offsetLeft-16});
-if(!stuck)return;
-requestAnimationFrame(function(){
-var el=t.nextElementSibling;while(el&&!el.getClientRects().length)el=el.nextElementSibling;
-if(el)window.scrollTo({top:el.getBoundingClientRect().top+scrollY-h()-t.offsetHeight-8,behavior:'instant'});
-});
+var b=e.target.closest('[role=tab]');
+if(b)t.scrollTo({left:b.offsetLeft-t.offsetLeft-16});
 });
 })();
 </script>
@@ -7716,5 +7771,191 @@ if(!still.matches&&'IntersectionObserver' in window){
 }
 })();
 </script>
+<!-- NY DECOR: START (delete to END to remove) -->
+<style>
+html,body{overflow-x:clip}
+.nyd,.nyd *{pointer-events:none}
+.nyd-lights{position:absolute;top:100%;left:0;right:0;height:30px;display:flex;justify-content:space-around;overflow:hidden;border-top:2px solid #2f4f3a}
+.nyd-lights i{width:10px;height:15px;margin-top:5px;border-radius:50%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:nydGlow 1.6s ease-in-out infinite alternate,nydBob 2.4s ease-in-out infinite alternate}
+.nyd-lights i:nth-child(even){margin-top:11px;animation-delay:-.8s,-1.2s}
+.nyd-sign{position:absolute;top:100%;left:12px;transform-origin:top center;transition:transform .45s ease,opacity .45s ease,visibility 0s}
+.nyd-sign b{display:block;margin-top:44px;padding:9px 11px;text-align:center;font:10px/1.8 "Press Start 2P",monospace;color:#fff;text-shadow:2px 2px #3b2508;border:4px solid #5a3d1c;background:repeating-linear-gradient(#b8894f 0 12px,#a87a42 12px 24px,#6e4d26 24px 27px);animation:nydSwing 3s ease-in-out infinite alternate;transform-origin:50% -44px;position:relative}
+.nyd-sign b::before,.nyd-sign b::after{content:"";position:absolute;bottom:100%;width:4px;height:44px;left:14px;background:#777}
+.nyd-sign b::after{left:auto;right:14px}
+.nyd-side{display:none;position:absolute;top:11rem;width:44px;z-index:30}
+.nyd-side i{position:absolute;top:0;left:21px;width:2px;height:var(--h);background:#C9A24A;transform-origin:top;animation:nydSwing 3.5s ease-in-out infinite alternate;animation-delay:var(--d)}
+.nyd-side i::after{content:"";position:absolute;top:100%;left:-12px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,var(--c) 45%)}
+.nyd-side i:nth-child(2){left:5px}.nyd-side i:nth-child(3){left:37px}
+@media(min-width:1360px){.nyd-side{display:block}}
+@keyframes nydGlow{to{opacity:.4}}
+@keyframes nydBob{to{translate:0 4px}}
+@keyframes nydSwing{from{rotate:-3deg}to{rotate:3deg}}
+@media print{.nyd{display:none!important}}
+</style>
+<script>
+(function(){
+  var top=document.getElementById("site-top"); if(!top)return;
+  var C=["#E5484D","#F5A524","#2FA36B","#00A8D6","#8E4EC6"];
+  function add(p,cls,html){var d=document.createElement("div");d.className="nyd "+cls;d.setAttribute("aria-hidden","true");d.innerHTML=html||"";p.appendChild(d);return d}
+  var f=document.createElement("link");f.rel="stylesheet";f.href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap";document.head.appendChild(f);
+  var l=add(top,"nyd-lights"),n=Math.min(36,Math.floor(innerWidth/42));
+  for(var i=0;i<n;i++){var b=document.createElement("i");b.style.setProperty("--c",C[i%5]);l.appendChild(b)}
+  add(top,"nyd-sign","<b>Happy<br>New Year!</b>");
+  ["left","right"].forEach(function(side,k){
+    var h="";[190,70,130].forEach(function(len,j){h+='<i style="--h:'+len+'px;--c:'+C[(j+k*2)%5]+';--d:-'+(j+k)+'s"></i>'});
+    add(document.body,"nyd-side",h).style[side]="8px";
+  });
+})();
+</script>
+<!-- NY DECOR: END -->
+<!-- BALLOON POP: START -->
+<style>
+#ak-hero .nye-balloon.pop{animation:nydPop .3s ease-out forwards!important}
+#ak-hero .nye-balloon.back{animation:nydBack .5s ease-out!important}
+@keyframes nydPop{40%{transform:scale(1.5);opacity:1}to{transform:scale(1.9);opacity:0}}
+@keyframes nydBack{from{transform:scale(0);opacity:0}}
+</style>
+<script>
+(function(){
+  var hero=document.getElementById("ak-hero"); if(!hero)return;
+  hero.addEventListener("click",function(e){
+    if(e.target.closest("a,button,input,select,textarea,label"))return;
+    var list=hero.querySelectorAll(".nye-balloon");
+    for(var i=0;i<list.length;i++){
+      var b=list[i],r=b.getBoundingClientRect();
+      if(b.classList.contains("pop")||!r.width||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)continue;
+      (function(b){
+        b.classList.remove("back"); b.classList.add("pop");
+        setTimeout(function(){
+          b.classList.remove("pop"); b.classList.add("back");
+          setTimeout(function(){b.classList.remove("back")},500);
+        },5000);
+      })(b);
+      break;
+    }
+  });
+})();
+</script>
+<!-- BALLOON POP: END -->
+<!-- NY EXTRA: START -->
+<style>
+/* lights switch on and off */
+.nyd-lights i{animation:nydGlow .8s ease-in-out infinite alternate,nydBob 2.4s ease-in-out infinite alternate!important}
+.nyd-lights i:nth-child(even){animation-delay:-.8s,-1.2s!important}
+@keyframes nydGlow{to{opacity:.15}}
+.nyd-sign b{animation:nydSwing 2.5s ease-in-out infinite alternate!important}
+@keyframes nydSwing{from{rotate:-6deg}to{rotate:6deg}}
+/* bigger, clickable side balloons */
+.nyd-side{width:64px}
+.nyd-side i{left:31px;animation:nydSwing 3.5s ease-in-out var(--d) infinite alternate!important}
+.nyd-side i:nth-child(2){left:11px}.nyd-side i:nth-child(3){left:51px}
+.nyd .nyd-side,.nyd-side i,.nyd-side i::after{pointer-events:auto;cursor:pointer}
+.nyd-side i::after{width:42px;height:50px;left:-20px}
+.nyd-side i.pop::after{animation:nydPop .3s ease-out forwards}
+.nyd-side i.back::after{animation:nydBack .5s ease-out}
+/* bigger hero balloons */
+#ak-hero .nye-rise{scale:1 1}
+#ak-hero .nye-rise{width:calc(var(--s) * 1.3);opacity:.5}
+#ak-hero .nye-balloon{width:calc(var(--s) * 1.3);height:calc(var(--s) * 1.6)}
+</style>
+<script>
+(function(){
+  document.addEventListener("click",function(e){
+    var b=e.target.closest(".nyd-side i"); if(!b||b.classList.contains("pop"))return;
+    b.classList.remove("back"); b.classList.add("pop");
+    setTimeout(function(){
+      b.classList.remove("pop"); b.classList.add("back");
+      setTimeout(function(){b.classList.remove("back")},500);
+    },5000);
+  });
+})();
+</script>
+<!-- NY EXTRA: END -->
+<!-- NY CONFETTI: START -->
+<script>
+(function(){
+  try{if(localStorage.getItem("nydParty"))return;}catch(e){}
+  function go(){
+    try{localStorage.setItem("nydParty","1")}catch(e){}
+    var c=document.createElement("canvas"),x=c.getContext("2d"),W=innerWidth,H=innerHeight;
+    c.width=W;c.height=H;
+    c.style.cssText="position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2147483647";
+    document.body.appendChild(c);
+    var C=["#E5484D","#F5A524","#2FA36B","#00A8D6","#8E4EC6","#E93D82"],P=[],N=W<640?70:130,g=.25;
+    function burst(){
+      for(var s=0;s<2;s++)for(var i=0;i<N;i++){
+        var up=Math.sqrt(2*g*H*(.35+Math.random()*.6))*1.15;
+        P.push({x:s?W:0,y:H,vx:(s?-1:1)*Math.random()*W/55,vy:-up,a:Math.random()*6,c:C[i%6],s:6+Math.random()*7});
+      }
+    }
+    burst();setTimeout(burst,600);
+    var start=performance.now(),last=start;
+    requestAnimationFrame(function draw(t){
+      var k=Math.max(0,Math.min(3,(t-last)/16.7));last=t;
+      x.clearRect(0,0,W,H);
+      x.globalAlpha=Math.max(0,Math.min(1,(5000-(t-start))/1000));
+      P.forEach(function(p){
+        p.vx*=Math.pow(.99,k);p.vy=Math.min(p.vy+g*k,3.5);
+        p.x+=p.vx*k;p.y+=p.vy*k;p.a+=.15*k;
+        x.fillStyle=p.c;x.fillRect(p.x,p.y,p.s,p.s*.6*Math.abs(Math.cos(p.a))+1);
+      });
+      if(t-start<5000)requestAnimationFrame(draw);else c.remove();
+    });
+  }
+  if(document.readyState==="complete")go();else addEventListener("load",go);
+})();
+</script>
+<!-- NY CONFETTI: END -->
+<!-- NY OFFER RIBBON: START -->
+<style>
+[data-pkg-card].nyd-has{position:relative;padding-top:4rem!important}
+.nyd-rib{position:absolute;left:0;top:0;width:100px;height:100px;overflow:hidden;pointer-events:none;border-top-left-radius:inherit;z-index:2}
+.nyd-rib b{position:absolute;left:-36px;top:19px;width:142px;padding:4px 0;rotate:-45deg;background:#C62833;color:#fff;border-block:1px solid #FFD76A;text-align:center;font-size:9px;line-height:1.35;font-weight:800}
+</style>
+<script>
+document.querySelectorAll("[data-pkg-card]").forEach(function(c){
+  var old=c.querySelector(".line-through"),now=old&&old.previousElementSibling;
+  function num(e){var t=e.textContent.replace(/[०-९]/g,function(d){return d.charCodeAt(0)-2406}).replace(/,/g,"");return +(t.match(/\d+/)||[0])[0]}
+  if(!now||num(old)-num(now)<1000)return;
+  c.classList.add("nyd-has");
+  var r=document.createElement("span");r.className="nyd-rib";
+  r.innerHTML="<b>New Year<br>Offer</b>";c.appendChild(r);
+});
+</script>
+<!-- NY OFFER RIBBON: END -->
+<!-- NY EXPLODE: START -->
+<style>
+@keyframes nydPop{0%,100%{opacity:0;transform:none}}
+.nyd-bit{position:fixed;width:9px;height:13px;pointer-events:none;z-index:2147483646;clip-path:polygon(50% 0,100% 70%,20% 100%)}
+</style>
+<script>
+(function(){
+  function boom(el){
+    var r=el.getBoundingClientRect(),side=el.tagName==="I";
+    var x=r.left+r.width/2,y=side?r.bottom+25:r.top+r.height/2;
+    var color=getComputedStyle(el).getPropertyValue("--c");
+    for(var i=0;i<18;i++){
+      var d=document.createElement("span");d.className="nyd-bit";
+      d.style.cssText="left:"+x+"px;top:"+y+"px;background:"+color;
+      document.body.appendChild(d);
+      var a=i/18*6.283,far=50+Math.random()*60,dx=Math.cos(a)*far,dy=Math.sin(a)*far;
+      d.animate([
+        {transform:"translate(0,0) rotate(0deg) scale(1.3)",opacity:1},
+        {transform:"translate("+dx+"px,"+dy+"px) rotate(240deg) scale(1)",opacity:1,offset:.6},
+        {transform:"translate("+dx*1.2+"px,"+(dy+60)+"px) rotate(420deg) scale(.4)",opacity:0}
+      ],{duration:700,easing:"ease-out",fill:"forwards"}).onfinish=function(){this.effect.target.remove()};
+    }
+  }
+  var seen=new MutationObserver(function(list){
+    list.forEach(function(m){
+      if(m.target.classList.contains("pop")&&!/(^| )pop( |$)/.test(m.oldValue||""))boom(m.target);
+    });
+  });
+  document.querySelectorAll("#ak-hero .nye-balloon,.nyd-side i").forEach(function(el){
+    seen.observe(el,{attributes:true,attributeFilter:["class"],attributeOldValue:true});
+  });
+})();
+</script>
+<!-- NY EXPLODE: END -->
 </body>
 </html>

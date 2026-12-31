@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://challenges.cloudflare.com https://accounts.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' data: blob: https://fshblpkvxjpjzjbapyzn.supabase.co wss://fshblpkvxjpjzjbapyzn.supabase.co https://cdn.jsdelivr.net https://accounts.google.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Akrija Studios | Web, Brand &amp; Digital Craft</title>
   <link rel="icon" type="image/jpeg" href="./logo.jpg">
@@ -4002,6 +4003,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
 
       // Keep the page content below the header by holding a spacer at the EXPANDED header height.
       function measure() {
+        if (window.scrollY > 0 && spacer && spacer.style.height) return;
         var was = top.classList.contains("is-compact"), prev = menu ? menu.style.display : "";
         top.classList.add("ak-notrans");
         if (was) top.classList.remove("is-compact");
@@ -4024,14 +4026,13 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
           settling = null;
           if (!compact) measure();
           if (window.AkrijaLogos && window.AkrijaLogos.render) window.AkrijaLogos.render(); // keep the logo canvas crisp at its current size
-        }, 400);
+        }, 750);
       }
 
       function update() {
         raf = 0;
         var y = window.pageYOffset || root.scrollTop || 0;
-        if (!compact && y > ENTER) setCompact(true);
-        else if (compact && y < EXIT) setCompact(false);
+        /* header now follows the scroll: see SCROLL DISSOLVE below */
       }
 
       measure();
@@ -7854,10 +7855,6 @@ document.querySelectorAll("[data-pkg-card]").forEach(function(c){
 [data-pkg-card] [data-pk=offer]{font-size:1.875rem;text-shadow:none!important}
 [data-pkg-card] .items-baseline{padding-bottom:.75rem;border-bottom:1px solid #E2E8F0;column-gap:.6rem}
 [data-pkg-card] .desc-soon-note{display:none}
-[data-pkg-card].nyd-has{padding-top:1rem!important}
-.nyd-rib{position:static;display:block;width:auto;height:auto;margin:0 0 .5rem;order:-1}
-.nyd-rib b{position:static;display:inline-block;rotate:none;width:auto;padding:2px 10px;border:1px solid #E3B84B;border-radius:99px;background:#FFF8E6;color:#0A192F;font-size:11px}
-.nyd-rib br{content:""}.nyd-rib br::after{content:" "}
 #nye-count{display:flex;justify-content:center;gap:.5rem;margin:0 0 1.25rem;font-variant-numeric:tabular-nums}
 #nye-count span{min-width:4.25rem;padding:.4rem;border:1px solid #E3B84B;border-radius:10px;background:#fff;color:#0A192F;font-size:11px}
 #nye-count b{display:block;font-size:1.35rem}
@@ -7980,5 +7977,137 @@ main h2::before,main h2::after{content:"\2726";color:#B8860B;font-size:.6em;marg
 @keyframes nyeLit{30%{box-shadow:inset 0 -3px 0 #E3B84B,0 8px 28px -6px rgba(227,184,75,.6)}}
 </style>
 <!-- NYE GOLD HOVER: END -->
+<!-- SMOOTH HEADER: START -->
+<style>
+#site-top{--sm:.65s cubic-bezier(.33,0,.15,1)}
+#site-top .offer-banner{transition:max-height var(--sm),opacity .45s ease .1s,visibility 0s}
+#site-top.is-compact .offer-banner{transition:max-height var(--sm),opacity .4s ease,visibility 0s linear .65s}
+#site-top .ak-hdr-row{transition:height var(--sm)}
+#site-top header{transition:box-shadow var(--sm)}
+#site-top header canvas[data-akrija-logo]{transition:height var(--sm)}
+#site-top .ak-book-btn{transition:padding var(--sm),font-size var(--sm),background-color .18s ease,transform .18s ease}
+#site-top .ak-hdr-btn,#site-top .lang-toggle-btn,#site-top .ak-brand-text{transition:padding var(--sm),font-size var(--sm),color .18s ease,background-color .18s ease}
+#site-top.ak-notrans,#site-top.ak-notrans *{transition:none!important}
+@media (prefers-reduced-motion:reduce){#site-top,#site-top *{transition:none!important}}
+</style>
+<!-- SMOOTH HEADER: END -->
+<!-- SCROLL SHRINK: START -->
+<style>
+#site-top.is-compact .offer-banner{max-height:var(--offer-h,16rem)!important;visibility:visible!important}
+#site-top .offer-banner,#site-top .ak-hdr-row,#site-top header canvas[data-akrija-logo]{transition:none!important}
+</style>
+<script>
+(function(){
+  var top=document.getElementById("site-top");if(!top)return;
+  var ban=top.querySelector(".offer-banner"),row=top.querySelector(".ak-hdr-row"),now=0,raf=0;
+  if(!row)return;
+  function draw(){
+    var logo=row.querySelector("canvas[data-akrija-logo]"),B=ban?ban.offsetHeight:0,full=innerWidth>=640?80:64,D=B+full-48;
+    var goal=Math.max(0,Math.min(scrollY,D));
+    now+=(goal-now)*(matchMedia("(prefers-reduced-motion:reduce)").matches?1:.2);
+    if(Math.abs(goal-now)<.4)now=goal;
+    var o=Math.min(now,B),q=D>B?Math.max(0,now-B)/(D-B):0;
+    if(ban){ban.style.marginTop=o?-o+"px":"";ban.style.opacity=B?1-o/B:1;ban.style.pointerEvents=o>B/2?"none":""}
+    top.classList.toggle("is-compact",q>.5);
+    if(now>0){
+      row.style.setProperty("height",(full-(full-48)*q)+"px","important");
+      if(logo){if(!logo.dataset.h)logo.dataset.h=logo.offsetHeight;logo.style.setProperty("height",(logo.dataset.h-(logo.dataset.h-32)*q)+"px","important")}
+    }else{
+      row.style.removeProperty("height");if(logo){logo.style.removeProperty("height");delete logo.dataset.h}
+    }
+    raf=now===goal?0:requestAnimationFrame(draw);
+  }
+  function go(){if(!raf)raf=requestAnimationFrame(draw)}
+  addEventListener("scroll",go,{passive:true});addEventListener("resize",go);go();
+})();
+</script>
+<!-- SCROLL SHRINK: END -->
+<!-- CARD MOTION: START -->
+<script>
+(function(){
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+  var SEL="[data-pkg-card],.kit-item";
+  if(!matchMedia("(prefers-reduced-motion:reduce)").matches){
+    var cards=document.querySelectorAll(SEL),busy=0;
+    function slide(){
+      busy=0;
+      var H=innerHeight,list=[];
+      cards.forEach(function(el){var r=el.getBoundingClientRect();if(r.width)list.push([el,r])});
+      list.forEach(function(a){
+        var lag=innerWidth>=768?(a[1].left/innerWidth)*.18:0;
+        var p=Math.max(0,Math.min(1,(H-a[1].top)/(H*.42)-lag));
+        a[0].style.translate=p<1?((1-p)*110).toFixed(1)+"px 0":"";
+        a[0].style.opacity=p<1?p.toFixed(2):"";
+      });
+    }
+    function ask(){if(!busy)busy=requestAnimationFrame(slide)}
+    addEventListener("scroll",ask,{passive:true});addEventListener("resize",ask);
+    document.addEventListener("click",function(){setTimeout(ask,60)});
+    addEventListener("beforeprint",function(){cards.forEach(function(el){el.style.translate=el.style.opacity=""})});
+    ask();
+  }
+  var cur=null,off=0;
+  function tilt(e){
+    var t=e.touches[0],c=e.target.closest&&e.target.closest(SEL);if(!c||!t)return;
+    clearTimeout(off);if(cur&&cur!==c)cur.classList.remove("ak-tilt");cur=c;
+    var r=c.getBoundingClientRect(),x=Math.max(0,Math.min(1,(t.clientX-r.left)/r.width)),y=Math.max(0,Math.min(1,(t.clientY-r.top)/r.height));
+    c.classList.add("ak-tilt");
+    [["--rx",(.5-y)*8+"deg"],["--ry",(x-.5)*9+"deg"],["--mx",x*100+"%"],["--my",y*100+"%"]].forEach(function(p){c.style.setProperty(p[0],p[1])});
+  }
+  function end(){off=setTimeout(function(){if(cur){cur.classList.remove("ak-tilt");cur=null}},250)}
+  addEventListener("touchstart",tilt,{passive:true});addEventListener("touchmove",tilt,{passive:true});
+  addEventListener("touchend",end,{passive:true});addEventListener("touchcancel",end,{passive:true});
+})();
+</script>
+<!-- CARD MOTION: END -->
+<!-- TAB SCROLL: START -->
+<style>
+[aria-label="Service Categories"]{justify-content:safe center!important;cursor:grab;touch-action:pan-x pan-y;scrollbar-width:none!important;scroll-behavior:auto!important;user-select:none;-webkit-overflow-scrolling:touch;padding-bottom:.5rem}
+[aria-label="Service Categories"]::-webkit-scrollbar{display:none!important}
+[aria-label="Service Categories"].nyd-drag,[aria-label="Service Categories"].nyd-drag button{cursor:grabbing}
+</style>
+<script>
+(function(){
+  var bar=document.querySelector('[aria-label="Service Categories"]');if(!bar)return;
+  var pos=0,goal=0,raf=0,x=null,from=0,moved=false,px=0,pt=0,v=0;
+  function max(){return bar.scrollWidth-bar.clientWidth}
+  function clamp(n){return Math.max(0,Math.min(max(),n))}
+  function stop(){cancelAnimationFrame(raf);raf=0}
+  function step(){
+    pos+=(goal-pos)*.14;if(Math.abs(goal-pos)<.6)pos=goal;
+    bar.scrollLeft=pos;raf=pos===goal?0:requestAnimationFrame(step);
+  }
+  function glide(to){if(!raf)pos=bar.scrollLeft;goal=clamp(to);if(!raf)raf=requestAnimationFrame(step)}
+  bar.addEventListener("wheel",function(e){
+    var d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    if(e.deltaMode===1)d*=32;
+    var base=raf?goal:bar.scrollLeft;
+    if(e.ctrlKey||max()<=0||(d<0&&base<=0)||(d>0&&base>=max()-1))return;
+    e.preventDefault();glide(base+d*1.6);
+  },{passive:false});
+  bar.addEventListener("pointerdown",function(e){
+    stop();if(e.pointerType!=="mouse"||e.button!==0)return;
+    e.preventDefault();x=px=e.clientX;from=bar.scrollLeft;pt=e.timeStamp;v=0;moved=false;
+  });
+  addEventListener("pointermove",function(e){
+    if(x===null)return;
+    if(Math.abs(e.clientX-x)>5){moved=true;bar.classList.add("nyd-drag")}
+    if(!moved)return;
+    bar.scrollLeft=from-(e.clientX-x);
+    v=(px-e.clientX)/Math.max(8,e.timeStamp-pt);px=e.clientX;pt=e.timeStamp;
+  });
+  function up(e){
+    if(x===null)return;x=null;bar.classList.remove("nyd-drag");
+    if(moved&&e.timeStamp-pt<80)glide(bar.scrollLeft+v*260);
+  }
+  addEventListener("pointerup",up);addEventListener("pointercancel",up);
+  bar.addEventListener("click",function(e){
+    if(moved){e.preventDefault();e.stopPropagation();moved=false;return}
+    var t=e.target.closest("button");
+    if(t)glide(bar.scrollLeft+t.getBoundingClientRect().left+t.offsetWidth/2-bar.getBoundingClientRect().left-bar.clientWidth/2);
+  },true);
+})();
+</script>
+<!-- TAB SCROLL: END -->
 </body>
 </html>

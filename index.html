@@ -2529,6 +2529,14 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
               class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-cyanaccent text-white shadow-sm">
               All
             </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="websites" data-i18n="catWebsites"
+              class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slatebg text-slate-700 border border-slate-200 hover:border-cyanaccent hover:text-cyanaccent">
+              Websites
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="kits" data-i18n="catKits"
+              class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slatebg text-slate-700 border border-slate-200 hover:border-cyanaccent hover:text-cyanaccent">
+              Kits
+            </button>
             <button type="button" role="tab" aria-selected="false" data-tab="logo-banner" data-i18n="catLogoBanner"
               class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slatebg text-slate-700 border border-slate-200 hover:border-cyanaccent hover:text-cyanaccent">
               Graphic Designs
@@ -2541,17 +2549,9 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
               class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slatebg text-slate-700 border border-slate-200 hover:border-cyanaccent hover:text-cyanaccent">
               SEO, Blog &amp; PDF
             </button>
-            <button type="button" role="tab" aria-selected="false" data-tab="ppt-writing" data-i18n="catPptWritingShort"
+<button type="button" role="tab" aria-selected="false" data-tab="ppt-writing" data-i18n="catPptWritingShort"
               class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slatebg text-slate-700 border border-slate-200 hover:border-cyanaccent hover:text-cyanaccent">
               PowerPoint &amp; Writing
-            </button>
-            <button type="button" role="tab" aria-selected="false" data-tab="websites" data-i18n="catWebsites"
-              class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slatebg text-slate-700 border border-slate-200 hover:border-cyanaccent hover:text-cyanaccent">
-              Websites
-            </button>
-<button type="button" role="tab" aria-selected="false" data-tab="kits" data-i18n="catKits"
-              class="pkg-tab shrink-0 whitespace-nowrap px-4 py-2.5 rounded-xl text-sm font-bold transition-all bg-slatebg text-slate-700 border border-slate-200 hover:border-cyanaccent hover:text-cyanaccent">
-              Kits
             </button>
           </div>
         </div>
@@ -2559,10 +2559,239 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
         <div class="space-y-14">
 
           <!-- ==================== SECTION 1: LOGO & BANNER ==================== -->
-          <div id="section-logo-banner" data-section-group="logo-banner" class="pkg-section space-y-6">
+          <div id="section-websites" data-section-group="websites" class="pkg-section space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
               <div>
                 <span data-i18n="sec1Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 1</span>
+                <h3 data-i18n="catWebsites" class="font-display text-2xl font-extrabold text-slatedark">Websites</h3>
+              </div>
+              <p data-i18n="customExtraShort" class="text-xs sm:text-sm font-semibold text-cyanaccent">Custom requests cost extra.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+              <!-- Starter Landing Page -->
+              <div data-pkg-card="Starter Landing Page" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span data-i18n="tagSinglePage" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Single-Page Web</span>
+                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">29% OFF</span>
+                  </div>
+
+                  <h4 data-i18n="pkgWebStarterTitle" class="font-display text-xl font-extrabold text-slatedark">Starter Landing Page (Frontend Only)</h4>
+
+                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
+                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 4,999</span>
+                    <span data-pk="from" data-i18n-from="NPR 6,999" class="text-sm font-medium text-slate-500 line-through">From NPR 6,999</span>
+                  </div>
+
+                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
+                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 2,250</span></p>
+                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">1–2 weeks</span></p>
+                  </div>
+
+                  <p data-i18n="pkgWebStarterDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">
+                    Responsive single-page website with clear sections and inquiry form.
+                  </p>
+                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
+                </div>
+
+                <button type="button" data-select-package="Starter Landing Page" data-i18n="btnSelectPackage"
+                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
+                  Select Package
+                </button>
+              </div>
+
+              <!-- Business Website (Up to 5 Pages) -->
+              <div data-pkg-card="Business Website (Up to 5 Pages)" class="rounded-2xl bg-white border-2 border-cyanaccent p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span data-i18n="tagMultiPage" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Multi-Page Web</span>
+                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyanaccent/10 text-cyanaccent">25% OFF</span>
+                  </div>
+
+                  <h4 data-i18n="pkgWebBizTitle" class="font-display text-xl font-extrabold text-slatedark">Multi-Page Business Site (Frontend Only) - up to 5 pages</h4>
+
+                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
+                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 8,999</span>
+                    <span data-pk="from" data-i18n-from="NPR 11,999" class="text-sm font-medium text-slate-500 line-through">From NPR 11,999</span>
+                  </div>
+
+                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
+                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 4,050</span></p>
+                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">1–2 weeks</span></p>
+                  </div>
+
+                  <p data-i18n="pkgWebBizDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">
+                    Mobile-responsive multi-page website (up to 5 pages) for businesses.
+                  </p>
+                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
+                </div>
+
+                <button type="button" data-select-package="Business Website (Up to 5 Pages)" data-i18n="btnSelectPackage"
+                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
+                  Select Package
+                </button>
+              </div>
+
+              <!-- Custom Website Build -->
+              <div data-pkg-card="Custom Website Build" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span data-i18n="tagTailoredWeb" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Tailored Web</span>
+                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">22% OFF</span>
+                  </div>
+
+                  <h4 data-i18n="pkgWebCustomTitle" class="font-display text-xl font-extrabold text-slatedark">Custom Website Build (Frontend Only)</h4>
+
+                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
+                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 13,999</span>
+                    <span data-pk="from" data-i18n-from="NPR 17,999" class="text-sm font-medium text-slate-500 line-through">From NPR 17,999</span>
+                  </div>
+
+                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
+                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 6,300</span></p>
+                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">1–2 weeks</span></p>
+                  </div>
+
+                  <p data-i18n="pkgWebCustomDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">
+                    Tailored website layout and structure for specific goals.
+                  </p>
+                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
+                </div>
+
+                <button type="button" data-select-package="Custom Website Build" data-i18n="btnSelectPackage"
+                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
+                  Select Package
+                </button>
+              </div>
+            </div>
+
+            <div class="web-notice" role="note">
+              <p><span data-i18n="webNoticeText">Frontend only • Domain &amp; hosting cost extra • For backend features (database, admin panel, custom APIs, etc.), contact us directly on</span> <a href="https://wa.me/9779716237066?text=Hello%2C%20I%20would%20like%20to%20discuss%20backend%20features%20for%20my%20website." target="_blank" rel="noopener noreferrer">WhatsApp (+977 9716237066)</a> <span data-i18n="offerBannerOr">or</span> <a href="https://www.instagram.com/akrijastudios.np/" target="_blank" rel="noopener noreferrer">Instagram (@akrijastudios.np)</a><span data-i18n="webNoticeTail">.</span></p>
+            </div>
+            
+          </div>
+
+          <!-- ==================== SECTION 2: BUSINESS QR & QR MENUS ==================== -->
+          <div id="section-kits" data-section-group="kits" class="pkg-section space-y-6">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+<div>
+<span data-i18n="sec2Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 2</span>
+<h3 data-i18n="catKits" class="font-display text-2xl font-extrabold text-slatedark">Kits</h3>
+</div>
+<p data-i18n="customExtraShort" class="text-xs sm:text-sm font-semibold text-cyanaccent">Custom requests cost extra.</p>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+<!-- New Business Kit -->
+              <div data-pkg-card="New Business Kit" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span data-i18n="tagKitBiz" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Business Kit</span>
+                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">24% OFF</span>
+                  </div>
+
+                  <h4 data-i18n="pkgKitBizTitle" class="font-display text-xl font-extrabold text-slatedark">New Business Kit</h4>
+
+                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
+                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 12,999</span>
+                    <span data-pk="from" data-i18n-from="NPR 16,999" class="text-sm font-medium text-slate-500 line-through">From NPR 16,999</span>
+                  </div>
+
+                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
+                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 5,850</span></p>
+                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">2–3 weeks</span></p>
+                  </div>
+
+                  <p data-i18n="pkgKitBizDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">Includes 2 logos, 2 banners and a website (Frontend Only).</p>
+<ul class="mt-3 space-y-1.5 text-sm text-slate-700" style="list-style:disc;padding-left:1.25rem"><li data-i18n="liKitBiz0">2 logos</li><li data-i18n="liKitBiz1">2 banners</li><li data-i18n="liKitBiz2">Website (Frontend Only)</li></ul>
+<p data-i18n="webNoticeShort" class="web-notice-short">Website is Frontend Only • Domain &amp; hosting cost extra</p>
+                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
+                </div>
+
+                <button type="button" data-select-package="New Business Kit" data-i18n="btnSelectPackage"
+                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
+                  Select Package
+                </button>
+              </div>
+
+              <!-- Student Kit (English) -->
+              <div data-pkg-card="Student Kit (English)" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span data-i18n="tagKitStuEn" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Student Kit</span>
+                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">46% OFF</span>
+                  </div>
+
+                  <h4 data-i18n="pkgKitStuEnTitle" class="font-display text-xl font-extrabold text-slatedark">Student Kit (English)</h4>
+
+                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
+                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 299</span>
+                    <span data-pk="from" data-i18n-from="NPR 549" class="text-sm font-medium text-slate-500 line-through">From NPR 549</span>
+                  </div>
+
+                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
+                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 135</span></p>
+                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">24–48 hrs</span></p>
+                  </div>
+
+                  <p data-i18n="pkgKitStuEnDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">Includes a 15-slide PowerPoint (any language) and a 1,000-word English project.</p>
+<ul class="mt-3 space-y-1.5 text-sm text-slate-700" style="list-style:disc;padding-left:1.25rem"><li data-i18n="liKitStuEn0">15-slide PowerPoint (any language)</li><li data-i18n="liKitStuEn1">1,000-word project in English</li></ul>
+                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
+                </div>
+
+                <button type="button" data-select-package="Student Kit (English)" data-i18n="btnSelectPackage"
+                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
+                  Select Package
+                </button>
+              </div>
+
+              <!-- Student Kit (Nepali) -->
+              <div data-pkg-card="Student Kit (Nepali)" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span data-i18n="tagKitStuNp" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Student Kit</span>
+                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">50% OFF</span>
+                  </div>
+
+                  <h4 data-i18n="pkgKitStuNpTitle" class="font-display text-xl font-extrabold text-slatedark">Student Kit (Nepali)</h4>
+
+                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
+                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 349</span>
+                    <span data-pk="from" data-i18n-from="NPR 699" class="text-sm font-medium text-slate-500 line-through">From NPR 699</span>
+                  </div>
+
+                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
+                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 157</span></p>
+                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">24–48 hrs</span></p>
+                  </div>
+
+                  <p data-i18n="pkgKitStuNpDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">Includes a 15-slide PowerPoint (any language) and a 1,000-word Nepali project.</p>
+<ul class="mt-3 space-y-1.5 text-sm text-slate-700" style="list-style:disc;padding-left:1.25rem"><li data-i18n="liKitStuNp0">15-slide PowerPoint (any language)</li><li data-i18n="liKitStuNp1">1,000-word project in Nepali</li></ul>
+                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
+                </div>
+
+                <button type="button" data-select-package="Student Kit (Nepali)" data-i18n="btnSelectPackage"
+                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
+                  Select Package
+                </button>
+              </div>
+
+              </div>
+
+<div class="web-notice" role="note">
+  <p><span data-i18n="webNoticeText">Frontend only • Domain &amp; hosting cost extra • For backend features (database, admin panel, custom APIs, etc.), contact us directly on</span> <a href="https://wa.me/9779716237066?text=Hello%2C%20I%20would%20like%20to%20discuss%20backend%20features%20for%20my%20website." target="_blank" rel="noopener noreferrer">WhatsApp (+977 9716237066)</a> <span data-i18n="offerBannerOr">or</span> <a href="https://www.instagram.com/akrijastudios.np/" target="_blank" rel="noopener noreferrer">Instagram (@akrijastudios.np)</a><span data-i18n="webNoticeTail">.</span></p>
+</div>
+<!-- Custom Kit Builder -->
+<div id="kit-builder" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7"></div>
+</div>
+
+          <!-- ==================== SECTION 3: SEO, BLOG & PDF ==================== -->
+          <div id="section-logo-banner" data-section-group="logo-banner" class="pkg-section space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+              <div>
+                <span data-i18n="sec3Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 3</span>
                 <h3 data-i18n="catLogoBanner" class="font-display text-2xl font-extrabold text-slatedark">Graphic Designs</h3>
               </div>
               <p data-i18n="customExtraShort" class="text-xs sm:text-sm font-semibold text-cyanaccent">Custom requests cost extra.</p>
@@ -2795,11 +3024,11 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
             
           </div>
 
-          <!-- ==================== SECTION 2: BUSINESS QR & QR MENUS ==================== -->
+          <!-- ==================== SECTION 4: POWERPOINT & WRITING ==================== -->
           <div id="section-business-qr" data-section-group="business-qr" class="pkg-section space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
               <div>
-                <span data-i18n="sec2Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 2</span>
+                <span data-i18n="sec4Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 4</span>
                 <h3 data-i18n="catBusinessQr" class="font-display text-2xl font-extrabold text-slatedark">Business QR &amp; QR Menus</h3>
               </div>
               <p data-i18n="sec2Highlight" class="text-xs sm:text-sm font-semibold text-cyanaccent">All QR items include an attractive custom QR design</p>
@@ -2912,11 +3141,11 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
             
           </div>
 
-          <!-- ==================== SECTION 3: SEO, BLOG & PDF ==================== -->
+          <!-- ==================== SECTION 5: WEBSITES ==================== -->
           <div id="section-seo-blog-pdf" data-section-group="seo-blog-pdf" class="pkg-section space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
               <div>
-                <span data-i18n="sec3Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 3</span>
+                <span data-i18n="sec5Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 5</span>
                 <h3 data-i18n="catSeoBlogPdf" class="font-display text-2xl font-extrabold text-slatedark">SEO, Blog &amp; PDF</h3>
               </div>
               <p data-i18n="customExtraShort" class="text-xs sm:text-sm font-semibold text-cyanaccent">Custom requests cost extra.</p>
@@ -3024,11 +3253,11 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
             
           </div>
 
-          <!-- ==================== SECTION 4: POWERPOINT & WRITING ==================== -->
-          <div id="section-ppt-writing" data-section-group="ppt-writing" class="pkg-section space-y-6">
+<!-- ==================== SECTION 6: KITS ==================== -->
+<div id="section-ppt-writing" data-section-group="ppt-writing" class="pkg-section space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
               <div>
-                <span data-i18n="sec4Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 4</span>
+                <span data-i18n="sec6Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 6</span>
                 <h3 data-i18n="catPptWritingFull" class="font-display text-2xl font-extrabold text-slatedark">PowerPoint &amp; Writing (Questions &amp; Projects)</h3>
               </div>
               <p data-i18n="sec4Sub" class="text-xs sm:text-sm font-semibold text-cyanaccent">Delivery: 24–48 hrs</p>
@@ -3174,235 +3403,6 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
             
           </div>
 
-          <!-- ==================== SECTION 5: WEBSITES ==================== -->
-          <div id="section-websites" data-section-group="websites" class="pkg-section space-y-6">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
-              <div>
-                <span data-i18n="sec5Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 5</span>
-                <h3 data-i18n="catWebsites" class="font-display text-2xl font-extrabold text-slatedark">Websites</h3>
-              </div>
-              <p data-i18n="customExtraShort" class="text-xs sm:text-sm font-semibold text-cyanaccent">Custom requests cost extra.</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-
-              <!-- Starter Landing Page -->
-              <div data-pkg-card="Starter Landing Page" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span data-i18n="tagSinglePage" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Single-Page Web</span>
-                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">29% OFF</span>
-                  </div>
-
-                  <h4 data-i18n="pkgWebStarterTitle" class="font-display text-xl font-extrabold text-slatedark">Starter Landing Page (Frontend Only)</h4>
-
-                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
-                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 4,999</span>
-                    <span data-pk="from" data-i18n-from="NPR 6,999" class="text-sm font-medium text-slate-500 line-through">From NPR 6,999</span>
-                  </div>
-
-                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
-                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 2,250</span></p>
-                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">1–2 weeks</span></p>
-                  </div>
-
-                  <p data-i18n="pkgWebStarterDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">
-                    Responsive single-page website with clear sections and inquiry form.
-                  </p>
-                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
-                </div>
-
-                <button type="button" data-select-package="Starter Landing Page" data-i18n="btnSelectPackage"
-                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
-                  Select Package
-                </button>
-              </div>
-
-              <!-- Business Website (Up to 5 Pages) -->
-              <div data-pkg-card="Business Website (Up to 5 Pages)" class="rounded-2xl bg-white border-2 border-cyanaccent p-6 sm:p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span data-i18n="tagMultiPage" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Multi-Page Web</span>
-                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-cyanaccent/10 text-cyanaccent">25% OFF</span>
-                  </div>
-
-                  <h4 data-i18n="pkgWebBizTitle" class="font-display text-xl font-extrabold text-slatedark">Multi-Page Business Site (Frontend Only) - up to 5 pages</h4>
-
-                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
-                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 8,999</span>
-                    <span data-pk="from" data-i18n-from="NPR 11,999" class="text-sm font-medium text-slate-500 line-through">From NPR 11,999</span>
-                  </div>
-
-                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
-                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 4,050</span></p>
-                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">1–2 weeks</span></p>
-                  </div>
-
-                  <p data-i18n="pkgWebBizDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">
-                    Mobile-responsive multi-page website (up to 5 pages) for businesses.
-                  </p>
-                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
-                </div>
-
-                <button type="button" data-select-package="Business Website (Up to 5 Pages)" data-i18n="btnSelectPackage"
-                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
-                  Select Package
-                </button>
-              </div>
-
-              <!-- Custom Website Build -->
-              <div data-pkg-card="Custom Website Build" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span data-i18n="tagTailoredWeb" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Tailored Web</span>
-                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">22% OFF</span>
-                  </div>
-
-                  <h4 data-i18n="pkgWebCustomTitle" class="font-display text-xl font-extrabold text-slatedark">Custom Website Build (Frontend Only)</h4>
-
-                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
-                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 13,999</span>
-                    <span data-pk="from" data-i18n-from="NPR 17,999" class="text-sm font-medium text-slate-500 line-through">From NPR 17,999</span>
-                  </div>
-
-                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
-                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 6,300</span></p>
-                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">1–2 weeks</span></p>
-                  </div>
-
-                  <p data-i18n="pkgWebCustomDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">
-                    Tailored website layout and structure for specific goals.
-                  </p>
-                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
-                </div>
-
-                <button type="button" data-select-package="Custom Website Build" data-i18n="btnSelectPackage"
-                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
-                  Select Package
-                </button>
-              </div>
-            </div>
-
-            <div class="web-notice" role="note">
-              <p><span data-i18n="webNoticeText">Frontend only • Domain &amp; hosting cost extra • For backend features (database, admin panel, custom APIs, etc.), contact us directly on</span> <a href="https://wa.me/9779716237066?text=Hello%2C%20I%20would%20like%20to%20discuss%20backend%20features%20for%20my%20website." target="_blank" rel="noopener noreferrer">WhatsApp (+977 9716237066)</a> <span data-i18n="offerBannerOr">or</span> <a href="https://www.instagram.com/akrijastudios.np/" target="_blank" rel="noopener noreferrer">Instagram (@akrijastudios.np)</a><span data-i18n="webNoticeTail">.</span></p>
-            </div>
-            
-          </div>
-
-<!-- ==================== SECTION 6: KITS ==================== -->
-<div id="section-kits" data-section-group="kits" class="pkg-section space-y-6">
-<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
-<div>
-<span data-i18n="sec6Label" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Section 6</span>
-<h3 data-i18n="catKits" class="font-display text-2xl font-extrabold text-slatedark">Kits</h3>
-</div>
-<p data-i18n="customExtraShort" class="text-xs sm:text-sm font-semibold text-cyanaccent">Custom requests cost extra.</p>
-</div>
-
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-<!-- New Business Kit -->
-              <div data-pkg-card="New Business Kit" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span data-i18n="tagKitBiz" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Business Kit</span>
-                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">24% OFF</span>
-                  </div>
-
-                  <h4 data-i18n="pkgKitBizTitle" class="font-display text-xl font-extrabold text-slatedark">New Business Kit</h4>
-
-                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
-                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 12,999</span>
-                    <span data-pk="from" data-i18n-from="NPR 16,999" class="text-sm font-medium text-slate-500 line-through">From NPR 16,999</span>
-                  </div>
-
-                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
-                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 5,850</span></p>
-                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">2–3 weeks</span></p>
-                  </div>
-
-                  <p data-i18n="pkgKitBizDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">Includes 2 logos, 2 banners and a website (Frontend Only).</p>
-<ul class="mt-3 space-y-1.5 text-sm text-slate-700" style="list-style:disc;padding-left:1.25rem"><li data-i18n="liKitBiz0">2 logos</li><li data-i18n="liKitBiz1">2 banners</li><li data-i18n="liKitBiz2">Website (Frontend Only)</li></ul>
-<p data-i18n="webNoticeShort" class="web-notice-short">Website is Frontend Only • Domain &amp; hosting cost extra</p>
-                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
-                </div>
-
-                <button type="button" data-select-package="New Business Kit" data-i18n="btnSelectPackage"
-                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
-                  Select Package
-                </button>
-              </div>
-
-              <!-- Student Kit (English) -->
-              <div data-pkg-card="Student Kit (English)" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span data-i18n="tagKitStuEn" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Student Kit</span>
-                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">46% OFF</span>
-                  </div>
-
-                  <h4 data-i18n="pkgKitStuEnTitle" class="font-display text-xl font-extrabold text-slatedark">Student Kit (English)</h4>
-
-                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
-                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 299</span>
-                    <span data-pk="from" data-i18n-from="NPR 549" class="text-sm font-medium text-slate-500 line-through">From NPR 549</span>
-                  </div>
-
-                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
-                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 135</span></p>
-                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">24–48 hrs</span></p>
-                  </div>
-
-                  <p data-i18n="pkgKitStuEnDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">Includes a 15-slide PowerPoint (any language) and a 1,000-word English project.</p>
-<ul class="mt-3 space-y-1.5 text-sm text-slate-700" style="list-style:disc;padding-left:1.25rem"><li data-i18n="liKitStuEn0">15-slide PowerPoint (any language)</li><li data-i18n="liKitStuEn1">1,000-word project in English</li></ul>
-                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
-                </div>
-
-                <button type="button" data-select-package="Student Kit (English)" data-i18n="btnSelectPackage"
-                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
-                  Select Package
-                </button>
-              </div>
-
-              <!-- Student Kit (Nepali) -->
-              <div data-pkg-card="Student Kit (Nepali)" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7 flex flex-col justify-between hover:border-cyanaccent transition-all hover:shadow-md">
-                <div>
-                  <div class="flex items-center justify-between gap-2 mb-3">
-                    <span data-i18n="tagKitStuNp" class="text-xs font-bold uppercase tracking-wider text-cyanaccent">Student Kit</span>
-                    <span data-pk="badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">50% OFF</span>
-                  </div>
-
-                  <h4 data-i18n="pkgKitStuNpTitle" class="font-display text-xl font-extrabold text-slatedark">Student Kit (Nepali)</h4>
-
-                  <div class="mt-4 flex items-baseline gap-2.5 flex-wrap">
-                    <span data-pk="offer" class="font-display text-3xl font-extrabold text-slatedark">NPR 349</span>
-                    <span data-pk="from" data-i18n-from="NPR 699" class="text-sm font-medium text-slate-500 line-through">From NPR 699</span>
-                  </div>
-
-                  <div class="mt-3 space-y-1.5 text-sm text-slate-700">
-                    <p><span data-i18n="lblAdvance" class="font-semibold text-slatedark">Advance:</span> <span data-pk="adv">NPR 157</span></p>
-                    <p><span data-i18n="lblDelivery" class="font-semibold text-slatedark">Delivery:</span> <span data-pk="delivery">24–48 hrs</span></p>
-                  </div>
-
-                  <p data-i18n="pkgKitStuNpDesc" class="mt-4 text-sm text-slate-600 leading-relaxed">Includes a 15-slide PowerPoint (any language) and a 1,000-word Nepali project.</p>
-<ul class="mt-3 space-y-1.5 text-sm text-slate-700" style="list-style:disc;padding-left:1.25rem"><li data-i18n="liKitStuNp0">15-slide PowerPoint (any language)</li><li data-i18n="liKitStuNp1">1,000-word project in Nepali</li></ul>
-                  <p class="desc-soon-note">Detailed description will be added soon. Sorry for the inconvenience.</p>
-                </div>
-
-                <button type="button" data-select-package="Student Kit (Nepali)" data-i18n="btnSelectPackage"
-                  class="select-pkg-btn mt-6 w-full py-3 px-4 rounded-xl bg-cyanaccent text-white font-semibold text-sm hover:bg-cyan-700 transition-colors">
-                  Select Package
-                </button>
-              </div>
-
-              </div>
-
-<div class="web-notice" role="note">
-  <p><span data-i18n="webNoticeText">Frontend only • Domain &amp; hosting cost extra • For backend features (database, admin panel, custom APIs, etc.), contact us directly on</span> <a href="https://wa.me/9779716237066?text=Hello%2C%20I%20would%20like%20to%20discuss%20backend%20features%20for%20my%20website." target="_blank" rel="noopener noreferrer">WhatsApp (+977 9716237066)</a> <span data-i18n="offerBannerOr">or</span> <a href="https://www.instagram.com/akrijastudios.np/" target="_blank" rel="noopener noreferrer">Instagram (@akrijastudios.np)</a><span data-i18n="webNoticeTail">.</span></p>
-</div>
-<!-- Custom Kit Builder -->
-<div id="kit-builder" class="rounded-2xl bg-slatebg border border-slate-200 p-6 sm:p-7"></div>
-</div>
-
 
         </div>
       </div>
@@ -3545,6 +3545,18 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
 
               <!-- 6 Category Buttons -->
               <div id="intake-category-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5" role="group" aria-label="6 Service Categories">
+                <button type="button" data-intake-cat="websites" aria-expanded="false"
+                  class="intake-cat-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slatebg text-slatedark text-xs sm:text-sm font-bold hover:border-cyanaccent hover:text-cyanaccent transition-all flex items-center justify-between gap-2">
+                  <span data-i18n="catWebsites">Websites</span>
+                  <span class="intake-cat-indicator text-xs text-slate-400">+</span>
+                </button>
+
+                <button type="button" data-intake-cat="kits" aria-expanded="false"
+                  class="intake-cat-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slatebg text-slatedark text-xs sm:text-sm font-bold hover:border-cyanaccent hover:text-cyanaccent transition-all flex items-center justify-between gap-2">
+                  <span data-i18n="catKits">Kits</span>
+                  <span class="intake-cat-indicator text-xs text-slate-400">+</span>
+                </button>
+
                 <button type="button" data-intake-cat="logo-banner" aria-expanded="false"
                   class="intake-cat-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slatebg text-slatedark text-xs sm:text-sm font-bold hover:border-cyanaccent hover:text-cyanaccent transition-all flex items-center justify-between gap-2">
                   <span data-i18n="catLogoBanner">Graphic Designs</span>
@@ -3563,21 +3575,9 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:no
                   <span class="intake-cat-indicator text-xs text-slate-400">+</span>
                 </button>
 
-                <button type="button" data-intake-cat="ppt-writing" aria-expanded="false"
+<button type="button" data-intake-cat="ppt-writing" aria-expanded="false"
                   class="intake-cat-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slatebg text-slatedark text-xs sm:text-sm font-bold hover:border-cyanaccent hover:text-cyanaccent transition-all flex items-center justify-between gap-2">
                   <span data-i18n="catPptWritingShort">PowerPoint &amp; Writing</span>
-                  <span class="intake-cat-indicator text-xs text-slate-400">+</span>
-                </button>
-
-                <button type="button" data-intake-cat="websites" aria-expanded="false"
-                  class="intake-cat-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slatebg text-slatedark text-xs sm:text-sm font-bold hover:border-cyanaccent hover:text-cyanaccent transition-all flex items-center justify-between gap-2">
-                  <span data-i18n="catWebsites">Websites</span>
-                  <span class="intake-cat-indicator text-xs text-slate-400">+</span>
-                </button>
-
-<button type="button" data-intake-cat="kits" aria-expanded="false"
-                  class="intake-cat-btn text-left px-3.5 py-2.5 rounded-xl border border-slate-200 bg-slatebg text-slatedark text-xs sm:text-sm font-bold hover:border-cyanaccent hover:text-cyanaccent transition-all flex items-center justify-between gap-2">
-                  <span data-i18n="catKits">Kits</span>
                   <span class="intake-cat-indicator text-xs text-slate-400">+</span>
                 </button>
               </div>
@@ -5441,6 +5441,12 @@ pkgYtTitle: "यूट्यूब थम्बनेल (YouTube Thumbnail)",
           p.discountBadge = r.pct + "% OFF";
           p.advance = "NPR " + num(adv);
           if (r.delivery) p.delivery = r.delivery;
+if (r.rate > 0 && p.addonRate > 0) {
+p.addonRate = r.rate;
+if (p.addonLabel) p.addonLabel = p.addonLabel.replace(/\+NPR [\d,]+/, "+NPR " + num(r.rate));
+(window.AK_RATES = window.AK_RATES || {})[r.pageKey] = num(r.rate);
+setTimeout(function () { window.dispatchEvent(new Event("ak-rates")); }, 0);
+}
           const card = findByAttr("[data-pkg-card]", "data-pkg-card", r.pageKey);
           if (card) {
             const set = function (sel, txt) { const el = card.querySelector(sel); if (el) el.textContent = txt; };
@@ -7249,6 +7255,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     var offer = h("input", { class: "ak-input", type: "number", min: "1", step: "1", value: String(p.offer_price) });
     var orig = h("input", { class: "ak-input", type: "number", min: "1", step: "1", value: String(p.original_price) });
     var preview = h("div", { class: "ak-hint" });
+    var rate = p.addon_unit_price ? h("input", { class: "ak-input", type: "number", min: "1", step: "1", value: String(p.addon_unit_price) }) : null;
     var desc = h("textarea", { class: "ak-textarea", value: p.description || "" }), del = h("input", { class: "ak-input", value: p.delivery_text || "", maxlength: "60" });
     var parts = h("textarea", { class: "ak-textarea", style: { minHeight: "9rem" }, value: partsToText(p.parts) });
     var act = h("input", { type: "checkbox", checked: p.active });
@@ -7264,6 +7271,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
     var m = openModal({ title: "Edit — " + p.name, noBackdropClose: true });
     m.setBody([h("div", { class: "ak-grid2" }, [h("div", { class: "ak-field" }, [h("label", { class: "ak-label" }, "Offer price (NPR)"), offer]), h("div", { class: "ak-field" }, [h("label", { class: "ak-label" }, "“From” price (NPR)"), orig])]),
       preview,
+      rate ? h("div", { class: "ak-field ak-mt" }, [h("label", { class: "ak-label" }, "Extra charge (NPR per " + p.addon_unit_noun + ", after " + p.addon_included_qty + " included)"), rate]) : null,
       h("div", { class: "ak-field ak-mt" }, [h("label", { class: "ak-label" }, "Delivery time"), del]),
       h("div", { class: "ak-field" }, [h("label", { class: "ak-label" }, "Parts & sub-parts (one per line; start a line with “-” for a sub-part)"), parts]),
       h("div", { class: "ak-field" }, [h("label", { class: "ak-label" }, "Internal description"), desc]),
@@ -7273,8 +7281,10 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         err.style.display = "none"; var v = calcPreview();
         if (!v) { err.textContent = "Check the prices: the “From” price must be at least the offer price."; err.style.display = "block"; return; }
         if (v.pct > 50) { err.textContent = "That would be a " + v.pct + "% discount, but the maximum allowed is 50%. Raise the offer price or lower the “From” price."; err.style.display = "block"; return; }
+        var extra = rate ? parseInt(rate.value, 10) : null;
+        if (rate && !(extra > 0)) { err.textContent = "Enter an extra charge of at least NPR 1."; err.style.display = "block"; return; }
         var ok = await admAct(async function () {
-          var r = await client().from("products").update({ offer_price: v.o, original_price: v.r, discount_pct: v.pct, description: desc.value.trim(), delivery_text: del.value.trim(), parts: textToParts(parts.value), active: act.checked }).eq("id", p.id);
+          var r = await client().from("products").update({ offer_price: v.o, original_price: v.r, discount_pct: v.pct, description: desc.value.trim(), delivery_text: del.value.trim(), parts: textToParts(parts.value), active: act.checked, ...(rate ? { addon_unit_price: extra } : {}) }).eq("id", p.id);
           if (r.error) throw r.error;
         }, "Product updated — live on the website."); if (ok) { m.close(true); if (AK.reloadCatalog) AK.reloadCatalog(); }
       } }, "Save")]);
@@ -7314,7 +7324,9 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
   /* ---------------- Notifications ---------------- */
   function renderNotifications(inner) {
     var D = AD.data, live = D.orders.filter(function (o) { return o.status !== "draft"; });
-    var orderSel = sel([["", "— choose an order —"]].concat(live.map(function (o) { return [o.id, o.order_code + " · " + ((o.customers || {}).full_name || o.contact_name || "") + " · " + o.product_name]; })), "");
+    var busy = {}; live.forEach(function (o) { if (o.status === "in_progress" && !busy[o.customer_id]) busy[o.customer_id] = o; });
+    var everyone = Object.keys(busy).map(function (k) { return busy[k]; });
+    var orderSel = sel([["", "— choose an order —"], ["all", "★ Everyone with an order in progress (" + everyone.length + ")"]].concat(live.map(function (o) { return [o.id, o.order_code + " · " + ((o.customers || {}).full_name || o.contact_name || "") + " · " + o.product_name]; })), "");
     var kind = sel([["readiness", "Readiness update"], ["status", "Status update"], ["delivery", "Delivery"], ["payment", "Payment"], ["message", "Message"]], "readiness");
     var title = h("input", { class: "ak-input", maxlength: "160", placeholder: "Title" }), body = h("textarea", { class: "ak-textarea", maxlength: "2000", placeholder: "Message to the client…" });
     var rng = h("input", { class: "ak-range", type: "range", min: "0", max: "100", step: "5", value: "50" }), pctOn = h("input", { type: "checkbox", checked: true }), pctLab = h("strong", null, "50% ready");
@@ -7327,6 +7339,20 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
       h("div", { class: "ak-field" }, [h("div", { class: "ak-row" }, [h("label", { class: "ak-row", style: { justifyContent: "flex-start", gap: ".4rem" } }, [pctOn, "Include readiness %"]), pctLab]), rng]),
       h("button", { type: "button", class: "ak-btn ak-btn-primary", onclick: function () {
         if (!orderSel.value) { toast("Choose an order first.", "err"); return; }
+        if (orderSel.value === "all") {
+          if (!everyone.length) { toast("No orders are in progress right now.", "err"); return; }
+          if (!title.value.trim()) { toast("Write a title first.", "err"); return; }
+          if (!window.confirm("Send this to " + everyone.length + " client(s)?")) return;
+          admAct(async function () {
+            var failed = [];
+            for (var i = 0; i < everyone.length; i++) {
+              try { await rpc("admin_send_notification", { p_customer_id: null, p_order_id: everyone[i].id, p_kind: kind.value, p_title: title.value, p_body: body.value, p_readiness: null }); }
+              catch (e) { failed.push(everyone[i].order_code); }
+            }
+            if (failed.length) throw new Error("Sent " + (everyone.length - failed.length) + " of " + everyone.length + ". Failed: " + failed.join(", "));
+          }, "Notification sent to " + everyone.length + " client(s).");
+          return;
+        }
         admAct(function () { return rpc("admin_send_notification", { p_customer_id: null, p_order_id: orderSel.value, p_kind: kind.value, p_title: title.value, p_body: body.value, p_readiness: pctOn.checked ? parseInt(rng.value, 10) : null }); }, "Notification sent.");
       } }, "Send notification")]);
     inner.appendChild(h("h3", { class: "ak-h ak-h2" }, "Notifications")); inner.appendChild(composer);
@@ -7472,7 +7498,7 @@ import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js
         if (r.delivery_text) p.delivery = r.delivery_text;
         if (Array.isArray(r.parts) && r.parts.length) p.parts = r.parts;
         if (p.addon && r.addon_unit_price) p.addon.unit = r.addon_unit_price;
-        rows.push({ pageKey: p.pageKey, offer: p.offer, original: p.original, pct: p.pct, delivery: p.delivery, active: p.active });
+        rows.push({ pageKey: p.pageKey, offer: p.offer, original: p.original, pct: p.pct, delivery: p.delivery, active: p.active, rate: p.addon ? p.addon.unit : 0 });
       });
       if (AK.bridge && AK.bridge.applyCatalog) AK.bridge.applyCatalog(rows);
       renderKitBuilder();
@@ -8109,5 +8135,22 @@ main h2::before,main h2::after{content:"\2726";color:#B8860B;font-size:.6em;marg
 })();
 </script>
 <!-- TAB SCROLL: END -->
+<!-- LIVE EXTRA RATES: START -->
+<script>
+(function(){
+  function paint(){
+    var R=window.AK_RATES||{};
+    Object.keys(R).forEach(function(k){
+      document.querySelectorAll('[data-pkg-card="'+k+'"],[data-pick-package="'+k+'"]').forEach(function(el){
+        var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),n;
+        while((n=w.nextNode())){var t=n.nodeValue.replace(/\+NPR [\d,]+/,"+NPR "+R[k]);if(t!==n.nodeValue)n.nodeValue=t}
+      });
+    });
+  }
+  addEventListener("ak-rates",paint);
+  document.addEventListener("click",function(e){if(e.target.closest&&e.target.closest(".lang-toggle-btn"))setTimeout(paint,80)});
+})();
+</script>
+<!-- LIVE EXTRA RATES: END -->
 </body>
 </html>
